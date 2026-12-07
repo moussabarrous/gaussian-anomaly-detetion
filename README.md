@@ -1,19 +1,24 @@
 # Gaussian Anomaly Detection for Server Telemetry
 
-A course-based portfolio project by Mosaab Arrous implementing Gaussian density estimation, anomaly scoring, F1-based threshold selection and visualization with Python, NumPy and Matplotlib.
+A course-based portfolio project by Mosaab Arrous implementing Gaussian density estimation, anomaly detection, F1-based threshold selection and visualization with Python, NumPy and Matplotlib.
 
-## Results from the original experiment
+## Results
 
-| Dataset | Features | Training samples | Validation F1 |
-|---|---:|---:|---:|
-| Server latency / throughput | 2 | 307 | 0.875 |
-| Higher-dimensional telemetry | 11 | 1,000 | 0.6154 |
+| Dataset | Features | Training samples | Validation samples | Precision | Recall | Validation F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Server latency / throughput | 2 | 307 | 307 | 1.0000 | 0.7778 | 0.8750 |
+| Higher-dimensional telemetry | 11 | 1,000 | 100 | 0.5000 | 0.8000 | 0.6154 |
 
-These are validation scores after threshold selection, not independent test metrics. The second model flagged 117 training observations as potential anomalies.
+The second model flags 117 training observations. These are potential anomalies, not confirmed failures. F1 scores are validation results after threshold selection, not independent test performance.
 
-## Project notebook
+## Notebook and original datasets
 
-[Open the Jupyter notebook](server_anomaly_detection.ipynb) for the implementation, original experiment plots and reproducible synthetic-data demonstration with an independent test split.
+[Open the Jupyter notebook](server_anomaly_detection.ipynb). The six original NumPy datasets are included in `data/`:
+
+- `X_part1.npy`, `X_val_part1.npy`, `y_val_part1.npy`
+- `X_part2.npy`, `X_val_part2.npy`, `y_val_part2.npy`
+
+The notebook loads these data directly and preserves the three original plots. No simulated data, course helper modules or grading scripts are required.
 
 ## Run locally
 
@@ -22,8 +27,8 @@ pip install -r requirements.txt
 jupyter notebook server_anomaly_detection.ipynb
 ```
 
-The notebook is self-contained for simulated data. To reproduce the original experiments, place the six authorized NumPy course datasets in `data/` as described in the notebook. Raw course datasets and grading helpers are not redistributed here.
+Run all cells from the repository root to reproduce the experiment.
 
 ## Attribution
 
-Adapted from the DeepLearning.AI / Stanford Online Machine Learning Specialization (Unsupervised Learning, Recommenders, Reinforcement Learning). Original experiment completed as coursework; this is a cleaned portfolio presentation, not a production monitoring system.
+Adapted from the DeepLearning.AI / Stanford Online Machine Learning Specialization (Unsupervised Learning, Recommenders, Reinforcement Learning). Original datasets are course-provided; the original experiment was completed as coursework. This is a portfolio presentation for learning purposes, not a production monitoring system.
